@@ -1,0 +1,12 @@
+{
+  "name": "mender",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Socratic diagnostic study agent that starts from the wrong answer.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}

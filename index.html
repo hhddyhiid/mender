@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mender — the tutor that starts from what you got wrong</title>
+    <meta
+      name="description"
+      content="Mender is a Socratic diagnostic study agent. Paste a wrong answer; it asks the questions that split the possible causes, names the misconception underneath, and schedules the retrieval that removes it. Runs fully offline."
+    />
+    <meta name="theme-color" content="#F6F1E8" />
+    <link rel="canonical" href="https://hhddyhiid.github.io/mender/" />
+    <meta property="og:title" content="Mender — interrogate the wrong answer" />
+    <meta
+      property="og:description"
+      content="A diagnostic study agent: Bayesian hypothesis testing over misconceptions, procedural practice generation, and a spaced plan. No account, no API key, no upload."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://check.amerb.com/mender/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F6F1E8'/%3E%3Cpath d='M9 22V10l7 7 7-7v12' stroke='%231D2321' stroke-width='2.6' fill='none' stroke-linejoin='round'/%3E%3Ccircle cx='23.5' cy='22.5' r='2.6' fill='%23D9532B'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#view">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#/" aria-label="Mender home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M7 25V9l9 8 9-8v16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+            <circle cx="25" cy="24" r="2.6" fill="var(--accent)" />
+          </svg>
+          <span class="brand-word">Mender</span>
+          <span class="brand-tag">diagnostic study agent</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+          <a href="#/capture" data-nav="capture">Diagnose</a>
+          <a href="#/plan" data-nav="plan">Plan</a>
+          <a href="#/progress" data-nav="progress">Progress</a>
+          <a href="#/method" data-nav="method">How it thinks</a>
+        </nav>
+
+        <div class="header-meta" id="header-meta" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <main id="view" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <span class="brand-word">Mender</span>
+          <p>
+            A study instrument, not a content library. Everything runs in this tab; your answers never leave the
+            device.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#/method">Method</a>
+          <a href="docs/METHOD.md">Technical notes</a>
+          <a href="docs/AI-DISCLOSURE.md">AI disclosure</a>
+          <a href="download/mender-source.zip">Source (.zip)</a>
+        </div>
+        <p class="footer-fine">
+          Built for GenHacks 2026 · Track: AI, Agentic Systems, Cybersecurity &amp; Dev Tools · MIT licence
+        </p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="app/main.js"></script>
+  </body>
+</html>
