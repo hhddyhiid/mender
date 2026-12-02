@@ -850,7 +850,8 @@ textarea.input.input--short {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 4px 16px;
   font-family: var(--mono);
   font-size: 0.66rem;
   letter-spacing: 0.1em;
@@ -1528,6 +1529,7 @@ input[type="range"] {
   background: transparent;
   border-style: dashed;
   color: var(--ink-3);
+  opacity: 0.72;
 }
 .atlas-item .nm {
   font-weight: 600;
@@ -1538,13 +1540,17 @@ input[type="range"] {
 }
 .atlas-item.is-locked .nm {
   color: var(--ink-3);
-  filter: blur(2.5px);
-  user-select: none;
+  font-weight: 500;
 }
 .atlas-item .st {
   font-size: 0.78rem;
   color: var(--ink-3);
   margin-top: 4px;
+}
+.atlas-item .mark {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--line-strong);
 }
 .atlas-item .hits {
   font-family: var(--mono);
@@ -1903,6 +1909,10 @@ input[type="range"] {
   }
   .question {
     padding: 18px;
+  }
+  .question .qmeta {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
   }
   .question .stem {
     font-size: 1.3rem;

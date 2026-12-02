@@ -99,7 +99,7 @@ function questionCard(diag) {
   return `<div class="question">
     <div class="qmeta">
       <span>Probe ${session.probes.length + (submitted ? 0 : 1)} of ${MAX_PROBES}</span>
-      <span>${esc(getSkill(item.skill).name)}${diag.probe?.gain != null ? ` · splits ${diag.probe.gain.toFixed(2)} bits` : ""}</span>
+      <span>${esc(getSkill(item.skill).name)}${diag.probe?.gain != null ? ` · IG ${diag.probe.gain.toFixed(2)}` : ""}</span>
     </div>
     <div class="stem">${item.prompt}</div>
     <div class="options" role="group" aria-label="Answer options">${options}</div>

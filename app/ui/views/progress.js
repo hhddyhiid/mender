@@ -35,8 +35,8 @@ export function render(ctx) {
     const rec = state.misconceptions[m.id];
     const found = Boolean(rec && (rec.hits > 0 || rec.confirmed));
     return `<div class="atlas-item ${found ? "" : "is-locked"}">
-      <div class="nm"><span>${esc(m.name)}</span>${found ? `<span class="hits">${rec.hits}×</span>` : ""}</div>
-      <div class="st">${found ? `${esc(getSkill(m.skill).name)}${rec.confirmed ? " · confirmed" : ""}` : `${esc(getSkill(m.skill).name)} · not yet observed`}</div>
+      <div class="nm"><span>${esc(m.name)}</span>${found ? `<span class="hits">${rec.hits}×</span>` : `<span class="mark">○</span>`}</div>
+      <div class="st">${esc(getSkill(m.skill).name)}${found ? (rec.confirmed ? " · confirmed" : "") : " · not yet observed"}</div>
     </div>`;
   }).join("");
 
@@ -87,7 +87,7 @@ export function render(ctx) {
             <span><i style="background:#256b63"></i>you</span>
             <span><i style="background:#d9532b;height:8px;width:8px;border-radius:50%"></i>bucket</span>
           </div>
-          ${cal.n ? `<p style="font-size:.8rem;color:var(--ink-3);margin-top:12px">${cal.brier > 0.2 ? "You are less accurate than you feel — slow down on the high-confidence items." : "Your confidence tracks your accuracy reasonably well."}</p>` : ""}
+          ${cal.n >= 6 ? `<p style="font-size:.8rem;color:var(--ink-3);margin-top:12px">${cal.brier > 0.2 ? "You are less accurate than you feel — slow down on the high-confidence items." : "Your confidence tracks your accuracy reasonably well."}</p>` : ""}
         </div>
       </div>
 
