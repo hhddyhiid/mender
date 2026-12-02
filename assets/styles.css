@@ -653,7 +653,12 @@ a {
 }
 
 .field {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+}
+.field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
 }
 .field label {
   display: block;
@@ -1857,6 +1862,10 @@ input[type="range"] {
 }
 
 @media (max-width: 640px) {
+  .field-pair {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
   body {
     font-size: 16px;
   }

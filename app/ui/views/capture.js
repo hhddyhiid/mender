@@ -40,13 +40,15 @@ export function render(ctx) {
             <label for="q">The question</label>
             <textarea class="input input--short" id="q" name="question" rows="2" placeholder="e.g. 1/2 + 1/3">${esc(preset.question)}</textarea>
           </div>
-          <div class="field">
-            <label for="a">Your answer</label>
-            <textarea class="input input--short" id="a" name="answer" rows="1" placeholder="e.g. 2/5">${esc(preset.answer)}</textarea>
-          </div>
-          <div class="field">
-            <label for="c">The correct answer <span style="font-weight:400;color:var(--ink-3)">(optional)</span></label>
-            <textarea class="input input--short" id="c" name="correct" rows="1" placeholder="e.g. 5/6">${esc(preset.correct)}</textarea>
+          <div class="field-pair">
+            <div class="field">
+              <label for="a">Your answer</label>
+              <textarea class="input input--short" id="a" name="answer" rows="1" placeholder="e.g. 2/5">${esc(preset.answer)}</textarea>
+            </div>
+            <div class="field">
+              <label for="c">The correct answer <span style="font-weight:400;color:var(--ink-3)">(optional)</span></label>
+              <textarea class="input input--short" id="c" name="correct" rows="1" placeholder="e.g. 5/6">${esc(preset.correct)}</textarea>
+            </div>
           </div>
 
           <div class="field">
