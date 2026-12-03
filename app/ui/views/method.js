@@ -7,7 +7,7 @@ export function render() {
           <h1>How it thinks</h1>
           <p>A small, legible instrument: probability over beliefs, questions chosen for information, and a memory model that decides what to revisit. No model is called at runtime.</p>
         </div>
-        <span class="chip">v1.0 · 10 skills · 18 beliefs</span>
+        <span class="chip">10 skills · 18 beliefs · <a class="chip-link" href="#/lab">99% recovered</a></span>
       </div>
 
       <div class="prose">
@@ -31,7 +31,9 @@ export function render() {
           A choice tagged with the hypothesis is very likely under it (0.62); the correct answer is
           unlikely (0.08); another misconception's signature is unlikely (0.05); an untagged
           arithmetic slip is possible (0.12). Under "no stable belief", the correct answer is
-          expected (0.78) and any tagged error is surprising.
+          expected (0.78) and any tagged error is surprising. An item that offers no option this
+          belief would produce is scored with the no-belief profile: it cannot show the belief, so
+          it is not evidence against it.
         </p>
         <div class="formula">P(h | c) ∝ P(h) · P(c | h)<br />P(c | h) normalised over the item's four options</div>
         <p>
@@ -48,9 +50,20 @@ export function render() {
         <p>
           Candidates are generated from every skill in the prerequisite chain, so a fraction-sum
           mistake can be interrogated with an equivalence question if that is where the belief
-          lives. The first probe stays on the mistaken topic; later probes may step back. The
-          session ends at 82% confidence after at least two probes, at entropy ≤ 0.45 bits after
-          at least three, or at five probes.
+          lives. The first probe stays on the mistaken topic; later probes may step back.
+        </p>
+        <p>
+          Information gain alone has a blind spot: while “nothing stable” is leading, it will keep
+          dividing the beliefs that have mass and never ask the one question that could reveal a
+          cause only that item can express. So while a slip is the leading explanation the agent
+          first tests the most probable belief it has not tested yet. A claim of absence has to
+          look before it can be made.
+        </p>
+        <p>
+          The session ends at 82% confidence after at least two probes, with a 45-point lead at
+          70%, at entropy ≤ 0.45 bits after at least three — and never before the leading belief
+          (or, for a slip, every belief still carrying weight) has faced a question that could have
+          shown it. Never more than five probes.
         </p>
 
         <h2>3 · The prerequisite graph</h2>
@@ -100,13 +113,19 @@ export function render() {
         <h2>How it was built</h2>
         <p>
           Static HTML, CSS and ES modules; no framework, no build step, no dependencies. The
-          engine is pure functions with twelve test groups covering data integrity, likelihood normalisation, information gain,
-          simulated students for every planted misconception, mastery decay, plan ordering, the
-          scanner, the import graph and the offline cache. Screens and logic are separate so the
-          agent can be tested without a browser. The whole payload is about 190 KB uncompressed — roughly 48 KB over the wire — with no dependencies.
+          engine is pure functions with 26 tests covering data integrity, likelihood
+          normalisation, information gain, simulated students for every planted misconception,
+          mastery decay, plan ordering, the scanner, the import graph, the offline cache, the
+          manifest, a no-network check, accessibility and contrast, the report — and the same
+          benchmark the <a href="#/lab">Bench</a> page runs. Screens and logic are separate so the
+          agent can be tested without a browser. The whole payload is 242 KB uncompressed — 79 KB
+          over the wire — with no dependencies.
         </p>
         <p>
+          <a class="link-quiet" href="#/lab">Benchmark</a> ·
           <a class="link-quiet" href="docs/METHOD.md">Technical notes</a> ·
+          <a class="link-quiet" href="docs/ARCHITECTURE.md">Architecture</a> ·
+          <a class="link-quiet" href="docs/THREAT-MODEL.md">Threat model</a> ·
           <a class="link-quiet" href="docs/AI-DISCLOSURE.md">AI disclosure</a> ·
           <a class="link-quiet" href="download/mender-source.zip">Source (zip)</a>
         </p>

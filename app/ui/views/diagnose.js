@@ -2,8 +2,9 @@ import { getSkill, getDomain, getMisconception, prereqChain } from "../../engine
 import { buildVerdict, createSession, nextProbe, answerProbe, probeReason, MAX_PROBES } from "../../engine/diagnose.js";
 import { buildItem } from "../../engine/templates.js";
 import { recordAnswer, recordSession } from "../../engine/state.js";
+import { buildReport, reportFilename, downloadText } from "../../engine/report.js";
 import { beliefBars } from "../charts.js";
-import { esc, $, pct, announce } from "../dom.js";
+import { esc, $, pct, announce, toast } from "../dom.js";
 
 const LETTERS = ["A", "B", "C", "D", "E"];
 
@@ -122,6 +123,27 @@ function questionCard(diag) {
   </div>`;
 }
 
+function whyDetails(diag) {
+  const probe = diag.probe;
+  if (!probe?.alternatives?.length) return "";
+  const rows = probe.alternatives
+    .map(
+      (alt) =>
+        `<tr><td>${esc(alt.prompt)}</td><td class="num">${alt.gain.toFixed(2)}</td><td class="num">${alt.score.toFixed(2)}</td></tr>`,
+    )
+    .join("");
+  return `<details class="why-details">
+    <summary>How this question was chosen</summary>
+    <table class="why-table">
+      <thead><tr><th>Candidate question</th><th>Gain (bits)</th><th>Score</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p>${probe.considered} questions were available across the topic and its prerequisites. Each was scored by how much
+    uncertainty its answer would remove (expected information gain).${probe.target ? ` While “no stable belief” was leading, the
+    agent first tested the most probable cause it had not tested yet: <b>${esc(getMisconception(probe.target)?.name ?? probe.target)}</b>.` : ""}</p>
+  </details>`;
+}
+
 function verdictPanel(diag, ctx) {
   const v = diag.session.verdict;
   const skill = getSkill(diag.session.skillId);
@@ -137,12 +159,12 @@ function verdictPanel(diag, ctx) {
       ? `You are answering as if: “${esc(m.statement)}” This is what it looks like on paper: ${esc(m.signal)}`
       : "The probes did not converge. A verification set is the honest next step.";
 
-  const alt = v?.alternatives?.filter((a) => a.id !== "none").slice(0, 2) ?? [];
+  const alt = v?.alternatives?.filter((a) => a.id !== "none" && a.probability >= 0.02).slice(0, 2) ?? [];
 
   return `<section class="verdict">
     <div class="verdict-card">
       <div class="verdict-kicker">Diagnosis · ${diag.session.probes.length} probe${diag.session.probes.length === 1 ? "" : "s"} · ${v?.confidence ?? "low"} confidence</div>
-      <h2>${esc(title)}</h2>
+      <h1 class="verdict-title">${esc(title)}</h1>
       <p class="verdict-sub">${sub}</p>
       <div class="prob-meter">
         <div class="bar"><span style="width:${Math.round((v?.probability ?? 0) * 100)}%"></span></div>
@@ -200,7 +222,11 @@ function verdictPanel(diag, ctx) {
 
       <div class="actions-row" style="margin-top:28px">
         <a class="link-quiet" href="#/capture">Diagnose another</a>
-        <button class="btn btn--accent" id="to-plan">Build my plan <span class="arrow">→</span></button>
+        <div class="actions-group">
+          <button class="btn btn--ghost btn--sm" id="save-report">Save report</button>
+          <button class="btn btn--ghost btn--sm" id="print-report">Print</button>
+          <button class="btn btn--accent" id="to-plan">Build my plan <span class="arrow">→</span></button>
+        </div>
       </div>
     </div>
   </section>`;
@@ -233,7 +259,7 @@ export function render(ctx) {
         <div class="mind-head"><span class="live"></span>The agent’s mind</div>
         ${beliefBars(diag.session.hypotheses, diag.session.posterior)}
         <div class="entropy"><span>Uncertainty</span><b>${(diag.session.verdict?.entropy ?? entropyOf(diag)).toFixed(2)} bits</b></div>
-        ${probe?.item ? `<p class="why"><b>Why this question:</b> ${esc(diag.why)}</p>` : ""}
+        ${probe?.item ? `<p class="why"><b>Why this question:</b> ${esc(diag.why)}</p>${whyDetails(diag)}` : ""}
       </div></div>`;
 
   return `<div class="wrap">
@@ -242,7 +268,7 @@ export function render(ctx) {
         <div class="dx-head">
           <div>
             <div class="eyebrow" style="margin-bottom:8px">${esc(domain.name)} · diagnosing</div>
-            <h2>${esc(skill.name)}</h2>
+            <h1>${esc(skill.name)}</h1>
           </div>
           <div class="dx-progress" aria-label="Probe progress">${dots}</div>
         </div>
@@ -375,6 +401,27 @@ export function mount(ctx) {
       ctx.pending = null;
       ctx.navigate("#/plan");
     });
+  }
+
+  const saveReport = $("#save-report");
+  if (saveReport) {
+    saveReport.addEventListener("click", () => {
+      const at = Date.now();
+      const text = buildReport({
+        verdict: diag.session.verdict,
+        session: diag.session,
+        pending: diag.pending,
+        state: ctx.state,
+        at,
+      });
+      downloadText(reportFilename(at), text);
+      toast("Report saved. It holds the diagnosis, not your name.");
+    });
+  }
+
+  const printReport = $("#print-report");
+  if (printReport) {
+    printReport.addEventListener("click", () => window.print());
   }
 
   void buildItem;

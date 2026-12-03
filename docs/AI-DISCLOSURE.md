@@ -27,9 +27,12 @@ app has no key to leak, no per-request cost, no latency, and no hallucinated dia
 ## Code provenance
 
 - All source is in this repository and was executed and tested before submission: `node --test
-  tests/*.test.js` (twelve groups, including simulated students for every planted misconception).
+  tests/*.test.js` (26 tests, including simulated students for every planted misconception, a
+  report check, and the no-network/offline/accessibility checks).
 - The UI was exercised in a real browser across the full flow: sample → five probes → verdict →
-  plan → practice → progress, on desktop and mobile widths.
+  plan → practice → progress, the demo and the benchmark pages, on desktop and mobile widths.
+- AI tools were also used for the review passes (blind scoring against the hackathon's criteria)
+  and for the demo video script; that review is described in the submission notes, not hidden.
 - Third-party libraries: none. No framework, no build step, no CDN.
 
 ## Honesty about limits
@@ -39,4 +42,4 @@ structured error shapes. The app says so in its own interface. Nothing in the de
 the probability bars, the item generation, the mastery numbers and the plan are computed from the
 answers actually given in the session.
 
-_Last updated: 2 December 2026._
+_Last updated: 3 December 2026._

@@ -1,4 +1,5 @@
 import { fracHTML } from "../../engine/templates.js";
+import { BENCHMARK_SNAPSHOT } from "../../engine/student.js";
 
 const SAMPLES = [
   {
@@ -35,9 +36,13 @@ export function render() {
         </p>
         <div class="hero-actions">
           <a class="btn btn--accent" href="#/capture">Diagnose a mistake <span class="arrow">→</span></a>
-          <a class="btn btn--ghost" href="#/method">See how it thinks</a>
+          <a class="btn btn--ghost" href="#/demo"><span class="play-dot" aria-hidden="true"></span>Watch a diagnosis</a>
         </div>
         <p class="hero-note">NO ACCOUNT · NO API KEY · EVERYTHING STAYS IN THIS TAB</p>
+        <p class="hero-proof">
+          <a href="#/lab"><b>${Math.round(BENCHMARK_SNAPSHOT.rate * 100)}%</b> of ${BENCHMARK_SNAPSHOT.tests} simulated diagnoses
+          recovered the planted belief</a> — run it yourself, in the page.
+        </p>
       </div>
 
       <aside class="demo-card" aria-label="Example diagnosis">
@@ -86,6 +91,7 @@ export function render() {
       </div>
       <p style="margin-top:18px;color:var(--ink-3);font-size:.85rem">
         Or paste your own on the <a href="#/capture">diagnosis page</a> — the scanner recognises a handful of error shapes and says so when it does not.
+        Prefer to watch first? <a href="#/demo">A simulated student takes a diagnosis</a>, question by question.
       </p>
     </div>
   </section>
@@ -135,6 +141,7 @@ export function render() {
       <ul class="fact-list">
         <li><span class="tick">✓</span><div><b>Every wrong option is a hypothesis.</b> Choosing it updates the belief state instead of merely costing a mark.</div></li>
         <li><span class="tick">✓</span><div><b>It walks the prerequisite graph.</b> A fraction-sum error can be diagnosed as an equivalence belief two steps back.</div></li>
+        <li><span class="tick">✓</span><div><b>It tests before it concludes.</b> “Just a slip” is only allowed once every belief still carrying weight has faced a question that could show it.</div></li>
         <li><span class="tick">✓</span><div><b>Practice items are generated against your cause.</b> Distractors are aimed at the exact belief, so guessing cannot hide it.</div></li>
         <li><span class="tick">✓</span><div><b>Calibration is measured.</b> Being certain and wrong is tracked separately from being unsure and right.</div></li>
         <li><span class="tick">✓</span><div><b>No server, no account, no key.</b> The whole instrument is static files; the agent is arithmetic, not a rented model.</div></li>

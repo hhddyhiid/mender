@@ -9,20 +9,23 @@
   --paper-3: #efe8da;
   --ink: #1d2321;
   --ink-2: #46504b;
-  --ink-3: #6d7772;
+  --ink-3: #626b66;
   --line: #ddd2bf;
   --line-strong: #c9bda7;
   --accent: #d9532b;
+  /* Filled buttons use a darker step of the same orange: paper text on
+     --accent measures 3.6:1, which is below AA for a 15px label. */
+  --accent-btn: #bf3f18;
   --accent-ink: #8f3016;
   --accent-soft: #fbe9e1;
   --teal: #256b63;
   --teal-soft: #dfeeea;
   --violet: #5b4bc4;
   --violet-soft: #e8e4fa;
-  --gold: #a8701a;
+  --gold: #8a5c12;
   --ok: #3f7a4f;
   --ok-soft: #e3efe4;
-  --warn: #b0671a;
+  --warn: #96560f;
   --radius: 14px;
   --radius-lg: 22px;
   --shadow: 0 1px 0 rgba(29, 35, 33, 0.04), 0 12px 30px -18px rgba(29, 35, 33, 0.45);
@@ -251,7 +254,7 @@ a {
   transform: translateY(0);
 }
 .btn--accent {
-  --btn-bg: var(--accent);
+  --btn-bg: var(--accent-btn);
   --btn-fg: #fff8f4;
 }
 .btn--ghost {
@@ -767,7 +770,8 @@ textarea.input.input--short {
   border-bottom: 1px solid var(--line);
   margin-bottom: 22px;
 }
-.dx-head h2 {
+.dx-head h2,
+.dx-head h1 {
   margin: 0;
   font-size: 1.6rem;
 }
@@ -1159,7 +1163,8 @@ input[type="range"] {
   color: var(--accent-ink);
   margin-bottom: 14px;
 }
-.verdict-card h2 {
+.verdict-card h2,
+.verdict-card .verdict-title {
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   margin-bottom: 10px;
 }
@@ -1936,4 +1941,328 @@ input[type="range"] {
   .activity {
     grid-template-columns: repeat(7, 1fr);
   }
+}
+
+/* ==========================================================================
+   Demo, benchmark and the report — additions on top of the instrument.
+   ========================================================================== */
+
+.hero-proof {
+  margin-top: 18px;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  border-top: 1px dashed var(--line-strong);
+  padding-top: 14px;
+  max-width: 46ch;
+}
+.hero-proof a {
+  color: var(--accent-ink);
+  text-underline-offset: 3px;
+}
+.hero-proof b {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+}
+
+.play-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  margin-right: 8px;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.actions-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* --- why this question ---------------------------------------------------- */
+.why-details {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.why-details summary {
+  cursor: pointer;
+  color: var(--accent-ink);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.why-details summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.why-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 0.76rem;
+}
+.why-table th,
+.why-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.why-table th {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.why-table .num {
+  font-family: var(--mono);
+  white-space: nowrap;
+  text-align: right;
+}
+.why-details p {
+  margin: 10px 0 0;
+  line-height: 1.55;
+}
+
+/* --- demo ----------------------------------------------------------------- */
+.demo-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.demo-shell {
+  margin-top: 26px;
+}
+.demo-question {
+  margin-top: 18px;
+  background: var(--paper-3);
+}
+.demo-question .option {
+  cursor: default;
+}
+.demo-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 6px 0 4px 52px;
+}
+.demo-options .option {
+  cursor: default;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+}
+.demo-foot {
+  margin: 14px 2px 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.demo-verdict {
+  margin: 10px 0 0;
+}
+.demo-verdict .verdict-card {
+  margin: 0;
+}
+.verdict-note {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--accent-ink);
+  line-height: 1.5;
+}
+.dim {
+  color: var(--ink-3);
+}
+@media (max-width: 640px) {
+  .demo-options {
+    grid-template-columns: 1fr;
+    margin-left: 0;
+  }
+}
+
+/* --- benchmark ------------------------------------------------------------ */
+.bench-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.bench-seeds {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.input--inline {
+  width: auto;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+.bench-card {
+  margin-top: 22px;
+}
+.bench-table-wrap {
+  overflow-x: auto;
+}
+.bench-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.bench-table th {
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+.bench-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(201, 189, 167, 0.45);
+  vertical-align: top;
+}
+.bench-table tr:last-child td {
+  border-bottom: 0;
+}
+.bench-name {
+  font-weight: 650;
+}
+.bench-sub {
+  color: var(--ink-3);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  max-width: 44ch;
+}
+.bench-skill {
+  color: var(--ink-3);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.bench-rate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+}
+.bench-rate .bar {
+  flex: 1;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--paper-3);
+  overflow: hidden;
+}
+.bench-rate .bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--line-strong);
+}
+.bench-rate .bar span.is-full {
+  background: var(--teal);
+}
+.bench-rate .bar span.is-high {
+  background: var(--teal);
+  opacity: 0.7;
+}
+.bench-rate .bar span.is-mid {
+  background: var(--accent);
+  opacity: 0.75;
+}
+.bench-rate b {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  min-width: 36px;
+  text-align: right;
+}
+.bench-table .num {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-align: right;
+  white-space: nowrap;
+}
+.bench-notes {
+  margin-top: 22px;
+}
+@media (max-width: 720px) {
+  .bench-table .bench-skill,
+  .bench-table thead th:nth-child(2) {
+    display: none;
+  }
+  .bench-rate {
+    min-width: 100px;
+  }
+}
+
+/* --- print: the verdict as a document ------------------------------------- */
+@media print {
+  body {
+    background: #fff;
+  }
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .actions-row,
+  .toast,
+  #sheet-root,
+  .verdict .actions-row {
+    display: none !important;
+  }
+  .verdict-card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    break-inside: avoid;
+  }
+  .verdict-card::after {
+    display: none;
+  }
+}
+
+.tag-note {
+  display: inline-block;
+  margin-left: 8px;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 2px 8px;
+  vertical-align: middle;
+}
+
+@media (max-width: 640px) {
+  .verdict .actions-row {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .verdict .actions-row .actions-group {
+    justify-content: space-between;
+  }
+  .verdict .actions-row .actions-group .btn--accent {
+    flex: 1;
+  }
+}
+
+.chip-link {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.chip-link:hover {
+  color: var(--ink);
 }

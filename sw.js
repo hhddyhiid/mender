@@ -3,11 +3,14 @@
    deploy is picked up on the next load while the app still opens offline.
    Bump CACHE when the asset list changes. */
 
-const CACHE = "mender-v2";
+const CACHE = "mender-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./assets/styles.css",
+  "./assets/manifest.webmanifest",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png",
   "./app/main.js",
   "./app/ui/dom.js",
   "./app/ui/charts.js",
@@ -19,14 +22,18 @@ const ASSETS = [
   "./app/ui/views/plan.js",
   "./app/ui/views/progress.js",
   "./app/ui/views/method.js",
+  "./app/ui/views/demo.js",
+  "./app/ui/views/lab.js",
   "./app/engine/rng.js",
   "./app/engine/curriculum.js",
   "./app/engine/templates.js",
   "./app/engine/belief.js",
   "./app/engine/diagnose.js",
+  "./app/engine/student.js",
   "./app/engine/mastery.js",
   "./app/engine/schedule.js",
   "./app/engine/state.js",
+  "./app/engine/report.js",
   "./app/engine/mistake.js",
 ];
 

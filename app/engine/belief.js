@@ -39,9 +39,15 @@ function rawLikelihood(choice, correctIndex, hypothesisId, index) {
 
 /** P(choice | hypothesis), normalised across the item's choices. */
 export function likelihoods(item, hypothesisId) {
-  const raw = item.choices.map((c, i) =>
-    rawLikelihood(c, item.correctIndex, hypothesisId, i),
-  );
+  // An item that offers no option this belief would produce tells us nothing
+  // about the belief: the student holding it answers it like anyone else. The
+  // likelihood for such an item is the no-belief profile. Without this, every
+  // unrelated correct answer would count as evidence against a belief that was
+  // never on the table, and a diagnosis would decay simply by asking.
+  const expresses =
+    hypothesisId !== NONE && item.choices.some((c) => tagsOf(c).includes(hypothesisId));
+  const profile = expresses ? hypothesisId : NONE;
+  const raw = item.choices.map((c, i) => rawLikelihood(c, item.correctIndex, profile, i));
   const total = raw.reduce((a, b) => a + b, 0);
   return raw.map((v) => v / total);
 }

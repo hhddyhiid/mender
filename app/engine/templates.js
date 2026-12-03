@@ -183,17 +183,20 @@ export const TEMPLATES = [
     skill: "frac.compare",
     difficulty: 0.4,
     build(rng) {
+      // Every pair is chosen so that "the bigger numbers win" points at the
+      // wrong fraction. That is the whole purpose of the item: a comparison
+      // where the numerals mislead is the only one that can show the belief.
       const pairs = [
         [3, 5, 2, 3],
         [5, 8, 2, 3],
-        [4, 5, 5, 6],
         [3, 4, 5, 7],
+        [5, 9, 4, 7],
         [2, 3, 3, 5],
         [5, 6, 7, 9],
-        [3, 7, 2, 5],
-        [7, 10, 2, 3],
-        [4, 9, 3, 7],
-        [5, 9, 4, 7],
+        [7, 12, 3, 5],
+        [4, 11, 3, 8],
+        [6, 11, 3, 5],
+        [7, 11, 4, 6],
       ];
       const [a, b, c, d] = rng.pick(pairs);
       const left = F(a, b);
@@ -208,13 +211,15 @@ export const TEMPLATES = [
       ];
       const correctIndex = winner === "left" ? 0 : 1;
       const wrong = correctIndex === 0 ? 1 : 0;
-      // Tag the wrong option only when a "bigger numbers win" reading actually
-      // points at it; otherwise it is just an untagged wrong answer.
+      // Tag the wrong option with the "bigger numbers win" belief. The pairs
+      // above guarantee that reading points at it; if a draw ever contradicts
+      // that, refuse the draw rather than ship a misleading tag.
       const wrongNums = correctIndex === 0 ? [c, d] : [a, b];
       const rightNums = correctIndex === 0 ? [a, b] : [c, d];
-      if (wrongNums[0] > rightNums[0] || wrongNums[1] > rightNums[1]) {
-        choices[wrong].tags = ["m.cmp.number-looking"];
+      if (!(wrongNums[0] > rightNums[0] || wrongNums[1] > rightNums[1])) {
+        throw new Error("comparison pair does not mislead by numerals");
       }
+      choices[wrong].tags = ["m.cmp.number-looking"];
       return {
         id: "tpl.cmp.pair",
         skill: "frac.compare",

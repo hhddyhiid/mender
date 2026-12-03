@@ -55,6 +55,11 @@ normalised over the item's options:
 | tagged option, under `none` | 0.07 |
 | untagged option, under `none` | 0.11 |
 
+An item that offers no option tagged with *h* cannot show *h*, so it is scored with the `none`
+profile for that hypothesis: the student who holds the belief answers it like anyone else. Without
+this rule every unrelated correct answer counted as evidence against a belief that was never on
+the table, and a diagnosis decayed simply by asking more questions.
+
 Then `P(h | c) ∝ P(h) · P(c | h)`. Priors are near uniform (1.4 for `none`), and a mistake the
 student actually submitted multiplies its matching belief by 4. The boost is deliberately modest:
 it should shape the first question, not answer it.
@@ -69,8 +74,8 @@ The numbers are not fitted; they are a prior over how students behave, chosen so
 
 ## 4. Question policy
 
-Candidates are generated from every template in the prerequisite chain (two draws each). For
-each candidate:
+Candidates are generated from every template in the prerequisite chain (three draws each, with
+repeats by prompt removed). For each candidate:
 
 ```
 H(p)      = −Σ pᵢ log₂ pᵢ
@@ -78,23 +83,34 @@ P(c)      = Σ_h P(h) · P(c | h)
 IG(item)  = H(before) − Σ_c P(c) · H(after | c)
 ```
 
-The agent asks the item with the largest `IG`, excluding items already asked. The first probe is
+The agent asks the item with the largest score, excluding items already asked. The first probe is
 restricted to the skill of the mistake — asking an equivalence question before acknowledging the
 addition error would feel like a non sequitur. From the second probe onward, stepping back is
 allowed and is announced in the UI (“Stepping back to equivalent fractions — I suspect a belief
 from there is doing the damage”).
 
-Stopping rule (`shouldStop`):
+**Coverage, when the answer is “nothing”.** `none` is a hypothesis like the others, but it is the
+only one that asserts an absence, and pure information gain is bad at testing absences: it will
+keep asking questions that divide the beliefs with mass while the one belief only a single item
+family can express sits untested. So while `none` leads, the agent first asks the question that
+tests the most probable belief it has **not** tested yet, and only then returns to gain. The rule
+is stated in the UI and is what the benchmark's “adds rates directly” row measures: that belief is
+only visible in pipe-filling items, and the agent now asks one before concluding a slip.
 
-- 82% top posterior after at least 2 probes, or
-- entropy ≤ 0.45 bits after at least 3 probes, or
-- 5 probes.
+Stopping rule (`enoughEvidence`, given the session rather than only the distribution):
 
-If no candidate has `IG ≥ 0.02`, the session ends: more questions would be theatre.
+- the leader must have faced a question that could have shown it, and — if the leader is `none` —
+  every belief still carrying ≥ 5% must have faced one too (else keep going while probes remain);
+- then: top posterior ≥ 82%, or a ≥ 45-point lead over the runner-up at ≥ 70%, or
+- entropy ≤ 0.45 bits after at least 3 probes,
+- and never more than 5 probes.
+
+If no candidate can show an untested belief and no candidate has `IG ≥ 0.02`, the session ends:
+more questions would be theatre.
 
 ## 5. Item generation
 
-Ten templates, each a function of a seeded RNG. Examples:
+Fourteen templates, each a function of a seeded RNG. Examples:
 
 - **Fraction addition.** Draw two unlike denominators, build the correct reduced sum, and compute
   the “added across” and “kept one denominator” answers from the same numbers.
@@ -162,30 +178,39 @@ that is honest. The point is to make “sure and wrong” visible, not to flatte
 
 ## 9. Accessibility and performance
 
-- Semantic landmarks, a skip link, focus-visible outlines, `aria-live` announcements for agent
-  replies, `aria-pressed` on options, labelled confidence slider, keyboard-operable practice sheet.
-- Reduced-motion media query disables animation.
-- No framework, no dependencies; total payload is roughly 120 KB uncompressed (≈ 35 KB gzipped)
-  including HTML, CSS and all modules. Charts are inline SVG.
+- Semantic landmarks, one `h1` per route, a skip link, focus-visible outlines, `aria-live`
+  announcements for agent replies, `aria-pressed` on options, labelled confidence slider,
+  keyboard-operable practice sheet, and focus moved to the content on navigation.
+- Colour tokens are asserted against WCAG AA (4.5:1) on both paper backgrounds; filled buttons use
+  a darker step of the accent so their label passes.
+- Reduced-motion media query disables animation; a `noscript` message explains why scripting is
+  required; a web app manifest makes it installable.
+- No framework, no dependencies. Charts are inline SVG.
 
 ## 10. Testing
 
-`node --test tests/*.test.js` runs twelve groups:
+`node --test tests/*.test.js` runs 26 tests in five files:
 
 1. curriculum graph integrity and hypothesis construction,
 2. template validity over 120 seeds each (distinct options, valid tags, solutions),
 3. accessible fraction markup,
-4. likelihood normalisation and evidence movement,
+4. likelihood normalisation, evidence movement, and the silence of inexpressive items,
 5. entropy and information-gain properties (including zero gain when already certain),
-6. **simulated students**: for ten planted misconceptions, the agent identifies the planted belief
-   within five probes in at least 80% of seeded runs,
+6. simulated students for ten planted misconceptions (the original independent simulation),
 7. mastery growth and decay,
 8. state recording, calibration, export/import round-trip,
 9. planner ordering and reasons,
 10. the mistake scanner (positives and a negative),
 11. import-graph resolution (catches a broken module path that a browser would only show as a
     blank page),
-12. the service-worker asset list.
+12. the service-worker asset list and that every module is cached,
+13. the manifest is installable and its icons exist,
+14. no network primitives anywhere under `app/`,
+15. accessible names on buttons and images, one `h1` per route, skip link, language, noscript,
+16. WCAG AA contrast for every text colour token,
+17. the report carries belief, evidence, repair and plan, and a slip report does not invent one,
+18. **the benchmark**: all 18 beliefs recovered from their own topic at ≥ 90% (in practice 99%+),
+    and the published snapshot matches a live run.
 
 The import-graph test exists because of a real failure during development: a wrong relative path
 in a view produced a blank page with no console error we could see from the tooling. That is now

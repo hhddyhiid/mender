@@ -5,6 +5,8 @@ import * as diagnose from "./ui/views/diagnose.js";
 import * as plan from "./ui/views/plan.js";
 import * as progress from "./ui/views/progress.js";
 import * as method from "./ui/views/method.js";
+import * as demo from "./ui/views/demo.js";
+import * as lab from "./ui/views/lab.js";
 import { closeSheet } from "./ui/practice.js";
 
 const ROUTES = {
@@ -14,6 +16,19 @@ const ROUTES = {
   plan,
   progress,
   method,
+  demo,
+  lab,
+};
+
+const TITLES = {
+  "": "Mender — the tutor that starts from what you got wrong",
+  capture: "Diagnose a mistake · Mender",
+  diagnose: "Diagnosis · Mender",
+  plan: "Today’s plan · Mender",
+  progress: "Progress · Mender",
+  method: "Method · Mender",
+  demo: "Watch it diagnose · Mender",
+  lab: "Benchmark · Mender",
 };
 
 const view = document.getElementById("view");
@@ -67,6 +82,7 @@ function setNav(name) {
 }
 
 let lastRoute = null;
+let lastMod = null;
 
 function render({ keepScroll = false } = {}) {
   let name = routeFromHash();
@@ -77,16 +93,24 @@ function render({ keepScroll = false } = {}) {
   const mod = ROUTES[name] ?? home;
   const y = window.scrollY;
   const changedRoute = name !== lastRoute;
+  if (changedRoute && typeof lastMod?.teardown === "function") lastMod.teardown();
   lastRoute = name;
+  lastMod = mod;
 
   closeSheet(ctx, { silent: true });
   view.innerHTML = mod.render(ctx);
+  if (changedRoute && TITLES[name]) document.title = TITLES[name];
   view.classList.toggle("animate-in", changedRoute);
   if (typeof mod.mount === "function") mod.mount(ctx);
   setNav(name === "" ? "" : name);
   updateHeader();
   if (!keepScroll) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   else window.scrollTo({ top: y, left: 0, behavior: "auto" });
+  if (changedRoute) {
+    // A hash navigation replaces the page; move focus there so a screen reader
+    // (or a keyboard user) lands on the new content instead of staying behind.
+    view.focus({ preventScroll: true });
+  }
 }
 
 window.addEventListener("hashchange", () => render());

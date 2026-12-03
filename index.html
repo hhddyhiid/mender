@@ -22,6 +22,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F6F1E8'/%3E%3Cpath d='M9 22V10l7 7 7-7v12' stroke='%231D2321' stroke-width='2.6' fill='none' stroke-linejoin='round'/%3E%3Ccircle cx='23.5' cy='22.5' r='2.6' fill='%23D9532B'/%3E%3C/svg%3E"
     />
+    <link rel="manifest" href="assets/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/icon-180.png" />
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
   <body>
@@ -40,8 +42,10 @@
 
         <nav class="site-nav" aria-label="Main">
           <a href="#/capture" data-nav="capture">Diagnose</a>
+          <a href="#/demo" data-nav="demo">Demo</a>
           <a href="#/plan" data-nav="plan">Plan</a>
           <a href="#/progress" data-nav="progress">Progress</a>
+          <a href="#/lab" data-nav="lab">Bench</a>
           <a href="#/method" data-nav="method">Method</a>
         </nav>
 
@@ -50,6 +54,16 @@
     </header>
 
     <main id="view" tabindex="-1"></main>
+
+    <noscript>
+      <div class="wrap" style="padding:48px 0">
+        <h1>Mender needs JavaScript.</h1>
+        <p style="max-width:52ch;color:var(--ink-2)">
+          The whole diagnosis runs in your browser — that is why nothing is uploaded — so the page cannot work with
+          scripting switched off. The project page and the technical notes explain what it does instead.
+        </p>
+      </div>
+    </noscript>
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
@@ -62,7 +76,9 @@
         </div>
         <div class="footer-links">
           <a href="#/method">Method</a>
+          <a href="#/lab">Benchmark</a>
           <a href="docs/METHOD.md">Technical notes</a>
+          <a href="docs/THREAT-MODEL.md">Threat model</a>
           <a href="docs/AI-DISCLOSURE.md">AI disclosure</a>
           <a href="download/mender-source.zip">Source (.zip)</a>
         </div>
