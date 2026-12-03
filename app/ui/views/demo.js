@@ -22,9 +22,12 @@ const DEMO = {
   },
 };
 
-const STEP_MS = 1900;
+// The pace can be slowed for a recording or a reader who wants longer; anything
+// outside 900–6000 ms is clamped so a stray parameter cannot freeze the demo.
+const DEFAULT_STEP_MS = 1900;
 
 const state = {
+  stepMs: DEFAULT_STEP_MS,
   trace: null,
   session: null,
   step: 0,
@@ -38,6 +41,8 @@ function load(preset) {
   const beliefId = params.get("belief") || preset?.beliefId || DEMO.beliefId;
   const skillId = params.get("skill") || preset?.skillId || DEMO.skillId;
   const seed = params.get("seed") || preset?.seed || `demo:${skillId}:${beliefId}:0`;
+  const pace = Number(params.get("ms"));
+  state.stepMs = Number.isFinite(pace) && pace > 0 ? Math.min(6000, Math.max(900, pace)) : DEFAULT_STEP_MS;
   const key = `${skillId}|${beliefId}|${seed}`;
   if (state.key === key && state.trace) return;
   const run = simulateDiagnosis({ skillId, beliefId, seed });
@@ -72,7 +77,7 @@ function start(ctx) {
     state.step += 1;
     if (state.step >= totalSteps()) stop();
     ctx.rerender(false);
-  }, STEP_MS);
+  }, state.stepMs);
 }
 
 function intro(session) {
@@ -185,11 +190,11 @@ export function render(ctx) {
           <div class="dx-head">
             <div>
               <div class="eyebrow" style="margin-bottom:8px">${esc(getSkill(state.session.skillId).name)} · diagnosing</div>
-              <h1>${esc(getSkill(state.session.skillId).name)}</h1>
+              <h2>${esc(getSkill(state.session.skillId).name)}</h2>
             </div>
             <div class="dx-progress" aria-label="Probe progress">${dots}</div>
           </div>
-          <div class="transcript" aria-live="polite">${messages.join("")}</div>
+          <div class="transcript demo-transcript" aria-live="polite">${messages.join("")}</div>
           ${
             entry
               ? `<div class="question demo-question">
@@ -253,7 +258,19 @@ export function mount(ctx) {
       }
     }, 350);
   }
-  if (state.step >= totalSteps()) announce("Diagnosis complete.");
+  // The conversation grows downward; keep the newest exchange in view. The
+  // panel scrolls internally so the next question is never pushed off screen.
+  const transcript = document.querySelector(".demo-transcript");
+  if (transcript) transcript.scrollTop = transcript.scrollHeight;
+  if (state.step >= totalSteps()) {
+    announce("Diagnosis complete.");
+    const verdict = document.querySelector(".demo-verdict");
+    if (verdict) {
+      // Leave room for the sticky header so the verdict's title is not clipped.
+      const y = verdict.getBoundingClientRect().top + window.scrollY - 118;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+  }
 }
 
 export function teardown() {

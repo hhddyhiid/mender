@@ -101,11 +101,13 @@ function render({ keepScroll = false } = {}) {
   view.innerHTML = mod.render(ctx);
   if (changedRoute && TITLES[name]) document.title = TITLES[name];
   view.classList.toggle("animate-in", changedRoute);
-  if (typeof mod.mount === "function") mod.mount(ctx);
   setNav(name === "" ? "" : name);
   updateHeader();
+  // Restore the scroll position before the view mounts, so a view that wants to
+  // scroll somewhere of its own (the demo's verdict) is not overridden.
   if (!keepScroll) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   else window.scrollTo({ top: y, left: 0, behavior: "auto" });
+  if (typeof mod.mount === "function") mod.mount(ctx);
   if (changedRoute) {
     // A hash navigation replaces the page; move focus there so a screen reader
     // (or a keyboard user) lands on the new content instead of staying behind.
